@@ -1,3 +1,7 @@
+## Card effect component layers (2026-12-09)
+
+110 original transparent card effect components generated with OpenAI image generation under Constantine Hinds' direction. [Masters and provenance](art/card-effects-2026-12-09/README.md); runtime exports in `common/assets-display/card-cutouts/`. No third-party artwork or Creative Commons license is claimed.
+
 ## Recipient-effect animation sequences (2026-11-24)
 
 Twelve original three-frame effects generated with OpenAI image generation under Constantine Hinds' direction. The [v6 source package](provenance/recipient-effects/v6/README.md) retains the approved preview boards, transparency edits, prompts, packing transforms and hashes. No third-party artwork or Creative Commons license is claimed.
