@@ -1,0 +1,5 @@
+# Card effect component layers
+
+110 independently generated transparent PNG components, ten each for healing, area damage, explosion, frost burst, paralysis, frail, magic multi-hit, melee multi-hit, ethereal, exhaust and counter. The masters are in `masters/<category>/`; optimized runtime exports are in `common/assets-display/card-cutouts/`, named `fx.<category-without-hyphens>.<number>.png`. They are individual overlays, not aligned animation frames; their canvas dimensions and placement vary.
+
+Created with OpenAI built-in image generation under Constantine Hinds' direction. Shared prompt: "One isolated component layer for a dark fantasy card effect: [component]. One element only, polished hand-painted fantasy game art, clear silhouette, actual transparent alpha background, centered with generous empty transparent margin, no frame, no text, no card, no character, no scenery." Each image used a distinct effect-specific component description. No third-party artwork or Creative Commons license is claimed.
