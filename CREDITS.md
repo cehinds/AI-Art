@@ -454,3 +454,28 @@ and debuffs. The [skill selection](provenance/AshenSpire/skill-card-object.json)
 their hashes. The earlier gold pouch and its [source record](provenance/AshenSpire/stat.gold.pouch.json)
 are retained as provenance. These are original project assets with no
 third-party licence claimed.
+
+## Player reaction candidates (2026-12-09)
+
+Eight transparent hurt and defeated masters were generated with OpenAI image generation under Constantine Hinds' direction, using this project's exact ready character references.
+The unapproved masters, prompt summaries, deterministic exporter, and source/export hashes are in [the reaction candidate package](art/player-scale-reactions-2026-12-09/README.md).
+Candidate runtime IDs under `common/assets-display/alternative/player-reactions/` are local authoring exports; they have not been released or pinned.
+These are original project derivatives; no third-party license or acceptance approval is claimed.
+
+- `art/player-proportions-critical-pass/reaver-strike-opening-proportion-v2-candidate.png`: original AI-generated local proportion-correction candidate, created with the built-in Image Gen tool from the pinned AshenSpire character references documented beside the source; unapproved and unpublished. Existing reference attribution remains unchanged.
+
+- `art/player-proportions-critical-pass/{rogue,herald}-smash-held-proportion-v2-candidate.png`: original local AI-generated source-proportion trials created with the built-in Image Gen tool from the pinned character references; prompts/hashes preserved beside the sources. Unapproved and unpublished; existing reference attribution remains unchanged.
+
+- Additional Reaver windup and Rogue impact masters in `art/player-proportions-critical-pass/`: original local AI-generated proportion-correction trials, built-in Image Gen. Exact references, prompts, rejected/unselected variants and hashes are recorded beside the sources; unapproved/unpublished, original attribution preserved.
+
+- Local Herald impact and Reaver held-offensive proportion trials in `art/player-proportions-critical-pass/`: built-in Image Gen, exact original references/prompts/hashes in `later-proportion-provenance.json`; unapproved and unpublished, original attribution preserved.
+
+- Reaver Smash impact v2 and Herald impact head-correction v3 source trials: built-in Image Gen, prompts/reference and output hashes in `art/player-proportions-critical-pass/impact-refinement-provenance.json`. Unapproved local candidates; no publication or new reference licence claim.
+
+- Reaver coherent strip trials in `art/player-proportions-critical-pass/`: built-in Image Gen using shipped Ready and documented pose references; exact prompts/output/reference hashes in `strip-provenance.json`. Unapproved/unpublished; existing source attribution unchanged.
+
+- Reaver greatsword-reach correction and unselected Herald weapon trials (2026-12-09): built-in Image Gen, exact prompt/reference records in `art/player-proportions-critical-pass/weapon-correction-provenance.json`, `herald-weapon-correction-prompt.txt`, and `herald-impact-weapon-edit-blocked.json`. Reaver raw master and fixed-cell full/mobile exports remain local unapproved candidates. Herald held output remains rejected/unselected; the blocked impact call produced no output. No publication, acceptance or new reference licence is claimed.
+
+- Reaver defense strip v1: one built-in Image Gen trial using the shipped Ready sprite and isolated project greatsword reference. Exact prompt, reference/output hashes, native component review, deterministic frame-ownership exporter and full RGBA reconstruction proof are in `art/player-proportions-critical-pass/reaver-defense-strip-v1/`. V/G/H full/mobile exports are local unapproved authoring candidates; diagnostic Ready remains unselected. No new reference licence, release or acceptance is claimed.
+
+- Later local Rogue impact FX-restoration and Reaver defense-strip trials: built-in Image Gen, exact generation records in `art/player-proportions-critical-pass/rogue-impact-fx-provenance.json` and `reaver-defense-strip-v1/reaver-defense-strip-provenance.json`. Source masters, fixed-cell/full exports, premultiplied mobile twins and measured annotations are preserved locally. These remain unapproved/unpublished trials; no anatomy acceptance or new reference licence is claimed.

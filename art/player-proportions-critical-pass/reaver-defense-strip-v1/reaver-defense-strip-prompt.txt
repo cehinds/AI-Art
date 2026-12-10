@@ -1,0 +1,59 @@
+Use case: identity-preserve.
+Asset type: local, unselected source-art trial for an existing 2D fantasy game.
+
+Create ONE coherent horizontal four-cell transparent sprite strip. All four cells show the
+same one armored character, viewed from the same three-quarter back/right-facing camera.
+This is a consistency correction for three defensive/recovery animation poses, not new
+character design. Use image 1 as the sole body, costume, helmet and proportion reference.
+Image 1 contains the unchanged shipped Ready sprite in its first reference slot; the other
+slots are blank. Image 2 is only the isolated equipped greatsword reference. Do not infer
+body proportions from the weapon reference. Its blade points left in that reference crop;
+rotate the same physical weapon as needed for each specified pose.
+
+OUTPUT LAYOUT: exactly four equal-width cells in one horizontal row, ordered Ready, V, G, H.
+Use a wide landscape canvas, approximately 2048 x 768. Keep all four characters fully inside
+their own cells, with consistent camera distance and one common ground row near the bottom.
+No dividers, letters, captions, scenery, duplicates within a cell, or contact with the image
+edges. Genuine transparent RGBA background, no painted checkerboard or opaque black field.
+No cast shadow or particles; these three poses require only the character and equipped sword.
+
+BODY INVARIANTS: the same compact helmet shell, same modest shoulder armor, same slender
+forearm armor, thigh plates, narrow shin plates, short boots, leather and chainmail details,
+red cape, dark bronze/steel palette and worn painted material detail as the shipped Ready.
+One physical body build across all four cells. A crouch lowers the head by bending joints;
+never enlarge the helmet, torso, gauntlets, knees, calves or boots to fill a pose silhouette.
+Keep a consistent head-to-boot and limb-to-head proportion. Do not independently fit each
+pose to a common character height or bounding box. The generated Ready cell is diagnostic;
+it will not replace the shipped Ready pixels.
+
+WEAPON INVARIANTS: one identical physical two-handed greatsword across V, G, H: long broad
+straight double-edged blade with the same bronze/brown center detail, crossguard, long grip
+and pommel from image 2. Preserve its physical reach and thickness as it rotates. Both hands
+grip the hilt plausibly. Do not substitute the shorter generic sword from the Ready stance.
+Allow sufficient empty space above and to the right for the full greatsword in every cell.
+
+CELL 1 / READY: faithfully match the referenced standing Ready body's proportions, facing,
+costume and relaxed pose. This is a diagnostic continuity reference only.
+
+CELL 2 / V: a low braced defensive posture, right/front boot planted forward to the right,
+left/rear boot back to the left, both knees bent. Torso faces right in three-quarter back
+view. Both hands hold the hilt at chest/face level in front of the right shoulder. The long
+blade rises almost vertically upward beside the right side of the helmet, tip high above
+the helmet, hilt below the blade. Red cape trails back/left. No airborne feet.
+
+CELL 3 / G: a distinct braced recovery posture with feet wide, right/front boot forward/right,
+left/rear boot back/left, knees flexed, torso turned slightly more toward the viewer than V
+while still facing right. Both hands are together at chest level. The blade points diagonally
+UP AND RIGHT from the hilt toward the upper-right corner, about forty-five degrees. Cape
+trails down-left. Preserve the same physical body and full greatsword length, not a new size.
+
+CELL 4 / H: a distinct overhead protective posture, knees flexed and feet planted wide,
+right/front boot forward/right and left/rear boot back/left. Both arms are raised near the
+left/top side of the helmet. The greatsword is held nearly HORIZONTAL ABOVE THE HELMET:
+HILT AND POMMEL ON THE LEFT, LONG BLADE AND TIP POINTING TO THE RIGHT. This direction is
+essential. Do not mirror it, and do not reuse an opening pose with a left-pointing blade.
+The same long blade must extend well to the right of the raised hands. Cape falls back/left.
+
+Preserve coherent anatomy, costume identity and the distinct three specified joint poses.
+All planted boots share the common source ground row; do not use per-frame bottom fitting.
+Production painted sprite quality matching the seed, not a poster or concept sheet.
