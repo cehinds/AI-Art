@@ -483,3 +483,8 @@ These are original project derivatives; no third-party license or acceptance app
 ## Rogue offensive uniform-scale trial
 
 One local, unselected Rogue sprite trial was edited with OpenAI built-in image generation using existing first-party pinned Rogue art under Constantine Hinds’ direction. Exact prompt, masters, source hashes, localized-edit rejection and separate broader uniform-scale trial evidence are retained in `art/player-proportions-critical-pass/rogue-offensive-hood-v1/`; additive exact full and premultiplied mobile exports are in `common/assets-display/alternative/player-proportion-candidates/rogue-offensive-proportion-trial-v1*.webp`. No default selection, release pin, third-party art or Creative Commons license is claimed.
+
+
+### Reaver helmet local review exports v1 (unpublished)
+
+Two manually masked helmet-layer derivatives of existing first-party Reaver art and built-in ImageGen donor studies, with original body pixels preserved outside approved ownership masks. Exact masters, policies, donor mapping, technical recipes and review provenance are under `art/player-proportions-critical-pass/reaver-helmet-local-v1/`. No third-party licence is introduced or inferred. Local review only; not anatomy acceptance, release, pin or default adoption.
