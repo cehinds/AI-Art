@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaver XIII · Linked 3D comparison</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f5eee1;--gold:#f3ca8c;--dim:#b5b1b7;--rule:#ffffff21}
+body{margin:0;color:var(--ink);background:#101116;font:14px/1.4 "Segoe UI",sans-serif;display:grid;grid-template-rows:auto 1fr auto;height:100dvh;min-height:520px}
+h1,h2{margin:0;font:normal 30px/1.1 Georgia,serif;letter-spacing:-.6px}
+b{font-weight:500;color:var(--gold)}small,output,.tag{font:600 11px/1.4 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.7px;color:var(--gold)}
+header,footer{padding:14px clamp(12px,2.4vw,52px)}header,.row,.tools,nav,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+.brand{gap:16px}.brand svg{height:43px;color:var(--gold)}.brand small{display:block;margin-bottom:2px}
+button,select,a{background:none;color:var(--ink);text-decoration:none;border:0;border-radius:0;padding:8px 11px;cursor:pointer;font:inherit;white-space:nowrap}button:hover,select:hover,a:hover,:focus-visible{background:#ffffff13;outline:1px solid #ffffff28;outline-offset:-1px}
+button[aria-pressed=true],a,select{color:var(--gold)}button[aria-pressed=true]{box-shadow:inset 0 -2px var(--gold)}select{font-weight:600}
+option,optgroup{background:#1e1f26;color:var(--ink)}.tools,nav{gap:4px}
+#stage{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:0;overflow:hidden;background:#191920;border-block:1px solid var(--rule);user-select:none;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+article{min-width:0;min-height:0;position:relative}article+article{border-left:1px solid #ffffff32}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.caption,.meter{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:4px;text-shadow:0 1px 6px #07070b;pointer-events:none}
+.caption{top:4%}.caption a{pointer-events:auto;color:var(--dim);font-size:13px}
+.meter{bottom:3%;color:#e6e0d5;font-variant-numeric:tabular-nums}
+output{font-variant-numeric:tabular-nums;letter-spacing:1.1px}
+#loading{position:absolute;align-self:center;justify-self:center;background:#16171df5;padding:15px 26px;color:var(--gold);max-width:90%}
+#title{color:var(--ink);min-width:130px;font-size:20px;font-family:Georgia,serif;font-weight:400;border-bottom:1px solid var(--rule)}
+footer{display:grid;gap:10px;padding-block:10px 16px}
+.row{flex-wrap:nowrap}.between{justify-content:space-between}
+#bar{flex:1;position:relative;min-width:50px;height:26px;display:flex;align-items:center}
+#scrub{width:100%;accent-color:var(--gold);cursor:pointer;margin:0;height:5px}
+#play{color:var(--gold);min-width:74px}
+#pins{position:absolute;inset:0 8px;pointer-events:none}
+#pins i{position:absolute;top:0;width:6px;height:6px;background:#f4a258;transform:translateX(-50%) rotate(45deg)}
+.help{color:var(--dim);font-size:13px}.sep{height:20px;border-right:1px solid var(--rule);margin-inline:7px}
+#view{display:flex;gap:3px}#angles{font-variant-numeric:tabular-nums;letter-spacing:.5px;text-align:right}
+#jump{color:var(--gold)}
+@media(max-width:1070px){.help{display:none}header,footer{padding-inline:12px}.brand svg{display:none}.brand{gap:3px}h1{font-size:26px}
+button,select,a{padding:7px}.tools,nav{gap:1px}.row{gap:4px}}
+@media(max-width:780px){body{height:100svh;min-height:580px}header{gap:5px;padding:9px}h1,h2{font-size:21px}.brand small{font-size:9px}header nav{width:100%;justify-content:space-between}
+.sep,.caption a span{display:none}#title{font-size:17px;max-width:44vw;min-width:0}.meter{flex-direction:column;align-items:flex-start;bottom:4%}
+footer{gap:4px;padding:7px}.row{flex-wrap:wrap}.row.between{justify-content:center}#bar{order:9;flex-basis:100%}#play{min-width:53px}
+body{font-size:13px}button,select,a{padding:6px}#angles{font-size:10px}#view{gap:0}.tag{font-size:9px}#jump{margin-left:auto}.caption{flex-wrap:wrap}
+#stage{align-self:stretch}#view button{padding-inline:6px}}
+@media(max-width:1240px){header{gap:8px}header nav{gap:1px}header nav>*{padding:7px}#title{min-width:0}}
+@media(max-width:780px){#stage{grid-template-columns:1fr;grid-template-rows:1fr 1fr}article+article{border:0;border-top:1px solid var(--rule)}#title{max-width:50vw}nav{font-size:12px;justify-content:center!important}nav>*{padding:5px!important}.caption{top:5%}.meter{font-size:12px}.row:not(.between){justify-content:center}#sync{max-width:106px}.tools{gap:1px}}
+@media(max-width:990px){footer .row{flex-wrap:wrap}#bar{order:9;flex-basis:100%}}@media(max-width:520px){footer select{max-width:92px}.row{gap:0}footer button,footer select{padding:4px}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 34 57" fill="none" stroke="currentColor"><path d="M17 1 21 21 33 28 21 35 17 56 13 35 1 28 13 21Z M17 8V50 M7 28H27 M9 15L24 41 M9 41L24 15"/><path fill="#6bbff7" d="M17 19 21 28 17 37 13 28Z"/></svg><div><small>AshenSpire &nbsp;/&nbsp; Armor</small><h1>Reaver <b>XIII</b></h1></div></div>
+<select id="title" aria-label="Animation"></select>
+<nav><button id="detail" aria-pressed="false" title="Follow the animated prop in both views">Detail</button><button id="tour" aria-pressed="true" title="Cycle through the comparison clips">Auto cycle</button><button id="cape" aria-pressed="true">Cape</button><button id="grid" aria-pressed="false">Grid</button><button id="fx" aria-pressed="true" title="Show trails and impact effects">Effects</button><button id="turn" aria-pressed="false" title="Compare hip and shoulder rotation and see both feet turn">Turn</button><button id="elbows" aria-pressed="false">Elbows</button><button id="balance" aria-pressed="false" title="Show estimated center of mass and toe contacts">Balance</button></nav>
+</header>
+<section id="stage" aria-label="Linked cameras. Drag on either model to orbit both.">
+<article><canvas></canvas><canvas class="hud"></canvas><div class="caption"><h2>Light</h2><a href="light/Reaver-XIII.blend" download="Reaver-XIII-Light.blend">Blender ↓</a></div><div class="meter"><output></output><span></span></div></article>
+<article><canvas></canvas><canvas class="hud"></canvas><div class="caption"><h2>Heavy</h2><a href="heavy/Reaver-XIII.blend" download="Reaver-XIII-Heavy.blend">Blender ↓</a></div><div class="meter"><output></output><span></span></div></article>
+<div id="loading" role="status">Loading both models…</div></section>
+<footer>
+<div class="row"><button id="play">Ⅱ Pause</button><button id="prev" aria-label="Previous frame">◀</button><div id="bar"><input type="range" id="scrub" min="1" value="1" aria-label="Comparison frame"><div id="pins"></div></div><button id="next" aria-label="Next frame">▶</button>
+<select id="speed" aria-label="Speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option></select>
+<select id="sync" aria-label="Timing"><option value="phase" selected>Align peaks</option><option value="time">Real time</option></select><select id="contact" aria-label="Impact source" title="Preview uses authored markers. Events waits for a reaver-contact event."><option value="preview">Preview hit</option><option value="event">Events</option><option value="miss">Miss</option></select>
+<select id="pauseHit" aria-label="Extra hit-stop" title="Extra pause at contact"><option value="0">Baked stop</option><option value="50">+50 ms</option><option value="100">+100 ms</option></select>
+<button id="jump">Contact</button></div>
+<div class="row between"><div id="view"><button data-v="54,16">Study</button><button data-v="49,10">¾ View</button><button data-v="0,5">Front</button><button data-v="90,5">Side</button><button data-v="180,9">Back</button><button data-v="0,89">Top</button></div>
+<div class="help" id="hint">Drag either view to orbit both &nbsp; · &nbsp; Wheel to zoom &nbsp; · &nbsp; Shift-drag to pan</div>
+<div class="tools"><output id="angles"></output><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
+</footer>
+@@DATA@@
+<script>'use strict'
+const D=Math.PI/180,clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
+@@PLAYER@@
+</script></body></html>
