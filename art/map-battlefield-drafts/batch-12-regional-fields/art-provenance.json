@@ -1,0 +1,482 @@
+{
+  "tool": "Built-in image generation with AshenSpire raster references; native matte extraction, underpainting and registered RGBA compositing.",
+  "styleReference": "AshenSpire high-tier environment atlas paintings from the installed ashenspire-hd-assets-v30 release. Camera tags follow the game's existing layered scenes.",
+  "selectionSource": [
+    "content/source/locationPresentation.json",
+    "content/config/ui/presentation/environments.json",
+    "src/model/layeredEnvironments.js",
+    "docs/LORE.md"
+  ],
+  "selection": "The six existing bridge, shore and mine profiles have atlas assignments and lack a dedicated layered entry in REGION_SETTINGS. Two road variants distinguish Weald woodland from the Pale Marches snow route. Starwatch Islet is an authored island interpretation of drowned-coast/shore.",
+  "scenes": {
+    "kings-causeway": {
+      "regionalAtlas": "assets/environments/ashen-crown-combat.webp",
+      "profile": "ashen-crown/bridge",
+      "atlasScene": "ashen-crown-1",
+      "compositionPrompt": "Use case: stylized-concept. Create one 16:9 landscape, single game background painting, no panels or lettering. Use attached King's Causeway as the primary AshenSpire reference: match fine chipped masonry brushwork, dark umber local values, gilt metal and sunlit ash, atmospheric perspective. New location within the same bridge: a worn wide stone toll apron on the King's Causeway viewed at standing height, looking slightly obliquely along the bridge into the ruined Crown's immense aqueduct arches. An OPEN, half-crumbling Gothic toll-house shell left, tiered arches step down the right, one repaired buttress in distinctly pale replacement stone. Distant high spires still visible through the middle-right arch in a portrait crop. Low late gold sun behind cloud in upper left, warm edges, soft long shadows to right. Worn charcoal flags spacious and level in lower 46% narrowing to center, quiet midtone combat lane. Wide apron not a corridor or a staircase. Keep foreground free of freestanding objects for later dressing; only permanent masonry. No figures, text, UI, rain, floating sparks, gratuitous orange glow. Deliver edge-to-edge painted clean scene, high material detail.",
+      "propPrompt": "AshenSpire prop for the attached King's Causeway painting. Generate a single standalone, complete, unclipped Gothic toll brazier: soot-blackened shallow iron bowl with a toothed crown rim, cold ashes and no flames, standing on a squat chipped square carved limestone plinth with a faded ochre crown relief and a forged iron repair strap at its foot. Slightly above base eye level, see a little of the top bowl and two faces of pedestal. Upper-left warm grazing sunset, deep brown right face, finely painted material detail same as composition. Full silhouette with generous transparent padding on all sides, base fully visible. Genuine transparent background. No scene, no ground patch, no cast shadow, no text.",
+      "componentEdits": [
+        "crownLandscape",
+        "crownHills",
+        "crownBridge",
+        "crownSky",
+        "crownGround",
+        "crownExtension",
+        "crownFog"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/ashen-crown/prop-broken-column.png"
+      ],
+      "registrationReference": "User-supplied original Gothic span composition. See reference-comparison.png in the scene folder."
+    },
+    "salt-causeway": {
+      "regionalAtlas": "assets/environments/drowned-coast-combat.webp",
+      "profile": "drowned-coast/bridge",
+      "atlasScene": "drowned-coast-2",
+      "compositionPrompt": "The Salt Causeway, a low tide-worn medieval bridge over the sea to a partially drowned city, seen from on the crossing. A long sloping horizon of low wrecked battlements, old pair of square navigation beacons at far end of the bridge, and a ruined tower seen above water level. Breaking waves off to either side high in frame, survive 16:9 crop. The near bridge deck is broad, surfaced in salt-bleached mortared shellstone, irregular stripes of wet flagstone, tide stains and a very subtle seaweed line. Worn dry center for combat. Cold grey-blue daylight from left. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "propPrompt": "Generate one complete isolated standalone AshenSpire game prop for this attached environment. One heavy double mooring bitt from the Salt Causeway, dark eroded timber uprights on one connected salt-stained stone footing, with a thick hemp line tied around one upright and coiled on the base. Cool silver illumination from the left. No sails or ships. Match this painting's material rendering, perspective and light. Show the top surfaces as one would from standing height looking downward over a battlefield. Tactile weathered dark-fantasy painterly details, subdued contrasts. GENUINE transparent background, generous clean transparent margin all sides, every extremity complete, no ground plane, attached debris or unconnected fragments, no cast shadow outside the object, no text, no frame.",
+      "componentEdits": [
+        "saltClean",
+        "coastSky"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/drowned-coast/prop-broken-jetty.png"
+      ],
+      "depthArtSources": {
+        "composition": "exec-4fd7c8f3-7c87-455c-9180-af7b6c71cd24.png",
+        "fullSky": "exec-23c57024-3349-4133-bd1c-e214136e4539.png",
+        "fullSea": "exec-fa8de7ed-e7ff-42ff-9283-f70b52a0df44.png",
+        "method": "Storm sky and open sea were independently painted. Wrecks, beacons, parapets, reefs and city were extracted from the original and the hidden foundation courses restored."
+      }
+    },
+    "glass-lake": {
+      "regionalAtlas": "assets/environments/pale-marches-combat.webp",
+      "profile": "pale-marches/shore",
+      "atlasScene": "pale-marches-4",
+      "compositionPrompt": "A wintry combat field on the Glass Lake of the Pale Marches, at the old court's ice ferry. A broad unbroken sheet of gunmetal blue ice occupies nearly all of the canvas. Buried bubbles, soft compressed snow and slender hairline cracks recede in perspective; avoid a bright crosshatching effect or broken holes. On the far horizon rise jagged snowy ridges, a small low verdigris-roofed ferry shelter and old stone pilings in the frozen bank near center. Restrained jade aurora behind the cold peaks, diffuse pearly light from upper left. The flat frozen lake is clearly ice rather than a stone street. No rocks, frozen posts or tall snowbanks in playable foreground. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "propPrompt": "Generate one complete isolated standalone AshenSpire game prop for this attached environment. One abandoned low cargo sledge, weathered grey alder with curved dark iron runners, secured coil of slim rope and a single small frost-whitened blue canvas parcel lashed to its slats. Three-quarter side view. Crust of rime on the crossbars, diffuse winter light upper left. Both runners completely visible. Historically plausible simple sled, no reins, no horses. Match this painting's material rendering, perspective and light. Show the top surfaces as one would from standing height looking downward over a battlefield. Tactile weathered dark-fantasy painterly details, subdued contrasts. GENUINE transparent background, generous clean transparent margin all sides, every extremity complete, no ground plane, attached debris or unconnected fragments, no cast shadow outside the object, no text, no frame.",
+      "componentEdits": [
+        "lakeSky"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/pale-marches/prop-snowy-waystone.png"
+      ]
+    },
+    "caldera-rim": {
+      "regionalAtlas": "assets/environments/cinder-reach-combat.webp",
+      "profile": "cinder-reach/shore",
+      "atlasScene": "cinder-reach-3",
+      "compositionPrompt": "At the FOOT of the Cinder Reach volcano, on a broad shelf of cold grey basalt and powdery mineral ash beside the Caldera Rim's lava shore. A near-black conical flank with a glowing seam on its face should rise prominently at center; distant lava-fed channel and high ruined viaduct that once carried water along its flank. A few crimson seams in distant rock only, not in combat area. Bronze-red underlight on distant stone, diffuse ochre daylight from upper left on the ground. Near field distinctively ropy folded pahoehoe basalt mixed with pale mineral silt, broad quiet flat shapes for footing, no geometric stone paving or structures in near field. Low wind-scoured ash ridges along the remote edges. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "componentEdits": [
+        "volcanoland",
+        "volcanobridge",
+        "volcanoSmoke"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/cinder-reach/prop-basalt-spires.png",
+        "art/map-battlefield-drafts/batch-05-regions/cinder-reach/prop-broken-forge.png"
+      ]
+    },
+    "ember-mine": {
+      "regionalAtlas": "assets/environments/cinder-reach-combat.webp",
+      "profile": "cinder-reach/mine",
+      "atlasScene": "cinder-reach-4",
+      "compositionPrompt": "Ember Mine Mouth: stand in a broad ore sorting yard looking into a cut through a basalt cliff, with the mine's roughly squared timber headframe, braced adit and faded torchglow visible at center. Small glimpses of ash-colored sky between benches in the cliff. Retaining wall at far left shows repairs in lighter stone. Rust-orange iron dust, old black ore spillage driven into hard packed umber earth, scant ruts converging at entrance along extreme edge. Smooth compacted grit for the large open fighting surface. Lighting subdued bronze spill from upper left, industrial shadows; no foreground tracks through the central area, no carts or tools on the bare ground. Tighter working quarry, distinct from a volcano landscape. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "propPrompt": "Generate one complete isolated standalone AshenSpire game prop for this attached environment. A medieval ore sorting screen on a battered low wooden trestle: inclined rectangular slatted sieve with iron mesh, four sturdy splayed timber feet, a few rust-red ore fragments caught in the mesh, iron pivot and rope lashings, seen from a three-quarter side angle; upper left warm raking sun, blackened dusty timber. All four legs attached and visible. Simple practical miners' equipment. Match this painting's material rendering, perspective and light. Show the top surfaces as one would from standing height looking downward over a battlefield. Tactile weathered dark-fantasy painterly details, subdued contrasts. GENUINE transparent background, generous clean transparent margin all sides, every extremity complete, no ground plane, attached debris or unconnected fragments, no cast shadow outside the object, no text, no frame.",
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/interiors/prop-mine-cart.png"
+      ]
+    },
+    "grave-of-ships": {
+      "regionalAtlas": "assets/environments/drowned-coast-combat.webp",
+      "profile": "drowned-coast/shore",
+      "atlasScene": "drowned-coast-4",
+      "compositionPrompt": "The Grave of Ships, seen from on the exposed tidal foreshore. A listing, rotted galleon stern and neighboring mast stumps mark the distant waterline, small surf breaks around them. Behind, grey ocean and a distant rocky harbor half drowned to the second storey. The near fighting surface is solid flat silt and bronze-grey rippled tidal sand, a few muted irregular streaks of crushed shell at edges, worn keel-drag scars. A band of pale daylight left under heavy charcoal cloud, subdued cool silver on wet sand. The shipwreck skyline must read within the middle crop. No aqueduct, mountains or paving stones. No freestanding flotsam in foreground, ground above the active wash. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "componentEdits": [
+        "coastSky"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/drowned-coast/prop-shipwreck-ribs.png",
+        "art/map-battlefield-drafts/batch-07-map-icons/map-boat.png"
+      ],
+      "depthArtSources": {
+        "composition": "exec-1f1fa4ad-a87b-40d6-bf19-234bf1b745ef.png",
+        "sky": "exec-3e0b81fc-ec1b-419c-a185-88e7420ea2a9.png",
+        "openSea": "exec-fd1f0eb8-af73-490c-99f9-1c8400721319.png",
+        "wreckRestoration": "exec-6508054f-3342-4ba2-8c31-09fbfa715aa7.png",
+        "cliffRestoration": "exec-38038a38-0751-4224-8e5b-236e1b4405b3.png",
+        "fortRestoration": "exec-b1ae0f76-dedd-4c15-8ca3-7667481e866d.png",
+        "method": "Built-in ImageGen used the original painting as the reference for each independent full render or alpha restoration."
+      }
+    },
+    "lanternwood-road": {
+      "regionalAtlas": "assets/environments/hollow-weald-combat.webp",
+      "profile": "hollow-weald/road",
+      "atlasScene": "hollow-weald-1",
+      "compositionPrompt": "Lanternwood Crossing in the Hollow Weald, standing on the wide moss-edged timber-haulers’ road at a broad turnout. Compact dark river loam mixed with old crushed gravel, shallow parallel wheel ruts splay from near edges and disappear into the old road, grass and bracken encroach on both sides. Ancient oak boughs overhang above the distant road tunnel, a small timber crossing over a bend of the creek, two distant amber lanterns visible among the roots near center. Upper scene enclosed by deep green woodland, no castle, no aqueduct, no open sky needed. Diffuse olive-grey daylight enters from upper left mixed with faint gold; near ground stays mid-dark with warm brown earth and buried leaf mulch. Compose an irregular, organic, storied woodland road rather than a cobbled parade ground. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "componentEdits": [
+        "wealdTerrain",
+        "wealdBridge",
+        "wealdSky"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/hollow-weald/prop-woodland-shrine.png",
+        "art/map-battlefield-drafts/batch-05-regions/hollow-weald/prop-gnarled-root.png",
+        "art/map-battlefield-drafts/batch-10-location-streets/forest-path/prop-left.png",
+        "art/map-battlefield-drafts/batch-10-location-streets/forest-path/prop-right.png"
+      ]
+    },
+    "frostgate-pass": {
+      "regionalAtlas": "assets/environments/pale-marches-combat.webp",
+      "profile": "pale-marches/road",
+      "atlasScene": "pale-marches-1",
+      "compositionPrompt": "Frostgate Pass, a snow-covered road where medieval pilgrims crossed a mountain saddle. Dark rime-coated ruined Gothic gate crowns the saddle behind a central way through wind-carved drifts, a few gaunt black firs mark the horizon at the sides, jagged peaks behind. Close field is compacted blue-grey packed snow (MATTE, distinct from reflective lake ice), low wind-carved sastrugi and two softened wagon furrows made by long use. Distant gate's arch should be visible in the center crop with the dark opening under the lintel. Battered gilded stone against winter blue. Subdued winter daylight from upper left. Overcast snow light not glaring white, edge detail for scale, no footprints in center, no foreground stone markers. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "componentEdits": [
+        "snowSky"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-05-regions/pale-marches/prop-frozen-wall.png",
+        "art/map-battlefield-drafts/batch-06-settlements/pale-marches/prop-snow-watchtower.png"
+      ]
+    },
+    "starwatch-islet": {
+      "regionalAtlas": "assets/environments/drowned-coast-combat.webp",
+      "profile": "drowned-coast/shore",
+      "atlasScene": "drowned-coast-4",
+      "compositionPrompt": "Stand ON the crown of a small tidal island off Starwatch Terrace, Drowned Coast, at blue hour. Show open water across the full far edge AND curving around both wings of the distant grassy shelf, very distinct separation from the mainland and neighboring flat-topped rocky islets. An isolated ruined signal tower on the next islet at center, dim beacon at its summit; a few offshore rocks, deep indigo water, small glints of surf. The near fighting surface is a broad closely grazed salt-grass lawn with exposed windswept grey schist low in the turf; no paving, beach, road, or building in the foreground. Distant horizon and sea level must sit high in frame. The island edge is gently convex flanked by coves on each side. Cold soft moonrise from high left, restrained distant starlight rather than theatrical galaxy. Low-contrast deep olive, navy and silver, no aqueducts or background mountains. Create an original single wide 16:9 AshenSpire combat field painting. Image 1 sets the regional style, palette and geography. Image 2 shows the required ground coverage and player-height perspective only. Compose the entire horizon and the foot of distant scenery in a narrow strip at 25–29% from the TOP, with sky and a recognizable middle-distance landmark above. The entire lower 72–75% of the overscan canvas must be a broad continuous walkable surface across the whole width, with quiet texture and natural perspective. Space for multiple combatants across the center. Camera is at standing height tipped slightly toward the surface. Frame a recognizable distant landmark within the middle 30% for a phone crop. Fine, tactile dark fantasy background painting, subtle material edges, solid deep values and muted light. Only fixed distant features. The foreground is a clean plate for removable props, so no isolated objects, statues or foreground clutter or painted foreground shadows from absent objects. No weather particles, visible words, UI, frames or people. Do not create a grid or sheet.",
+      "propPrompt": "Generate one complete isolated standalone AshenSpire game prop for this attached environment. A compact medieval bronze armillary sighting sphere mounted on a short weathered three-legged timber surveying stand. Four fine open concentric rings with clearly transparent spaces, a small suspended central orb and two sighting vanes. Tarnished verdigris where the sea air reaches, cold moonlight on upper left edges and very dark right faces. Feet splay for stability. Genuine realistic hand-finished instrument rather than a glowing magical object. Full silhouette of rings and legs. Match this painting's material rendering, perspective and light. Show the top surfaces as one would from standing height looking downward over a battlefield. Tactile weathered dark-fantasy painterly details, subdued contrasts. GENUINE transparent background, generous clean transparent margin all sides, every extremity complete, no ground plane, attached debris or unconnected fragments, no cast shadow outside the object, no text, no frame.",
+      "componentEdits": [
+        "islandClean",
+        "skyFix"
+      ],
+      "existingPropSources": [
+        "art/map-battlefield-drafts/batch-03/scene-prop-tent-misty.png"
+      ],
+      "regionalSkyReference": "Starwatch Terrace, region art drowned-coast-3. The original shore gameplay profile supplies the terrain association."
+    }
+  },
+  "componentPrompts": {
+    "crownLandscape": "Registered clean background restoration of the EXACT attached sunset causeway painting. Remove ALL Gothic aqueduct arches, the foreground arcade, every pier, road, parapet and paving, and the edge foliage. Reveal the intact FAR LANDSCAPE the arches obscured. Keep the pointed distant castle/tower grouped on its original hill at x=73%, tip at y=22%, its size, recognizable profile and light unchanged. Reconstruct the continuous rugged ridgeline and forested valley behind the removed columns out to all four sides. Golden-hour cloud sky exactly as pictured with brightest break at x=10%, y=12%, fading to lavender-grey on right. A natural dark evergreen hillside with isolated rosy rock faces and, further back, successive blue ridges. Continue the lower mountainside with its full natural slopes to the bottom corners of the frame, as if a viewer saw the valley from the bridge's height with the bridge absent. Distant clear air with just warm aerial perspective, no sheets of white foreground fog. Nothing built except that one distant castle silhouette. Camera, sky color, terrain geography and castle placement MATCH reference carefully. One full wide opaque painting; not a collage, no text or cutout. 1672×941 framing.",
+    "crownHills": "Produce a true transparent PNG matte-painting layer. Reproduce the attached continuous valley and castle painting EXACTLY, retaining the entire mountainous land mass from its top silhouette down to the bottom edge, including the single castle and every spire at their original coordinates. Remove only the sky above the ridgeline so the sky area becomes genuine alpha. The continuous filled lower roughly 70% of the frame must contain exactly the original wooded valley, foothills and rock texture down to both bottom corners. Hard natural fine outline on castle tips, subtle antialiasing on distant ridges, no mist fringe and no sky color above the outline. 16:9 edge to edge, same original 1672×941 composition and registration, no resizing or recentering the subject, no dissolving edges along sides/bottom, no sky, no ground deck, no bridge, no text or artificial outline. This is the hills WITH the tower as one independent complete painted landform, including all scenery which will be behind the bridge.",
+    "crownBridge": "Reference-registered architectural layer from the attached AshenSpire painting, preserve original wide 16:9 framing and pixel placement. Isolate the entire dominant Gothic bridge and processional arcade: same main soaring aqueduct from left/center to upper-right, tall vertical piers, foreground open pavilion on left, right rail and buttress, and low parapets. Keep their original visible colors, proportions, scale, and sunset shading. Present them as a standalone inventory of architecture in their original pictured positions. Make all holes between arches, windows, openings, sky around spires, and the entire space where the stone floor would be genuinely transparent. No mountains, hills, sky color, floor, ground shadows, fog or gold glow in any opening. Show small natural continuation of masonry feet through otherwise hidden edges so each silhouette is finished. Preserve edge sharpness without halos. EXACT input scene/camera; do not invent a freestanding model on a pedestal or extra architecture. Retain both the strong close-left and right framing; preserve the original image borders, no cropping off the roof tips beyond what was originally present. One canvas, transparent image, game parallax layer.",
+    "crownSky": "SOURCE PLATE restoration, exact same view as the supplied bridge painting but camera could see straight through every other layer to the sky. Render the whole 16:9 canvas as one complete continuous sunset sky matte. Retain the EXACT upper sky: warm gilded cloud opening in upper left, small breaks of pale apricot and muted mauve-grey billowing cloud bases on right. Reconstruct real cloud, air and distant atmosphere behind all architecture and hills, and all the way to every canvas edge. Broad cloud shapes with warm side light and cooler dusky underside. Continue below with beautifully painted, luminous low sky and delicate atmospheric cloud banks, quiet toward the bottom. Sky only in every pixel, absolutely no silhouette of ground, bridge or buildings, no ruler-straight line, no flat band, smeared or stretched pixels. Full render, 1672×941 composition, match original AshenSpire brushwork.",
+    "crownGround": "Create the standalone walkable deck for exactly this AshenSpire causeway painting. Match original 1672x941 image registration, camera, slab joints and warmth, left sunset highlights, and perspective vanishing point (x=59%, y=58%). Preserve ALL of the foreground paving essentially unchanged. Remove architecture, sky, arches, hills, columns, foreground objects and their specific cast shadows. Repaint only the hidden paving beneath them. The stone deck must continue behind the positions where the side parapets and columns stood, a complete broad open slab surface. Set the far lip of the paved surface at around 56–58% of image height across the image width, receding slightly further in center. Genuine transparent alpha above the far edge. Stone paving stretches all the way to left/right/bottom edges of the original picture. Subtle warm ambient sidelight and fine cool crevices. No repeat tiles, no side-profile floating rock cliff, no separate props, no horizon landscape. An edge-to-edge continuous floor plate for compositing with the exact reference.",
+    "crownExtension": "OUTPAINT only the blank bottom of this canvas. Original image in upper 72.3% is complete. Fill the remaining transparent lower 27.7% with the continuous near foreground stone paving, match all existing joint lines at the join, perspective, directional late sun from left, texture scale increasing as stones approach us. No other elements. Keep the entire original top 72% exactly registered, retain camera, no zoom or cropping. Output full opaque slightly landscape 1.285:1 composition 1672×1301. The whole new bottom area must contain only paving; entirely usable in a lower camera crop. No frame, labels, props, cloned patches or blur.",
+    "crownFog": "Isolate the drifting valley fog from this exact AshenSpire sunset bridge painting as one TRUE TRANSLUCENT RGBA fog element. One wide, thin, uneven horizontal wisp bank that hangs low over the valley between the hills and the bridge, light warm silvery dove-grey with very subtle apricot edge light on left. Vapor must have soft organically feathered transparency in every direction and transparent valleys/gaps between wisps. Center of haze at 52% picture height, gently rolling tops around 44% with low tendrils down to 60%, broad, airy, mostly low opacity. Overall 16:9, maintain positions matching exact reference. Transparent above and below. It is only light passing through water droplets; show NO stone, towers, arches, hillside, sky, floor or debris. Paint natural hazy perspective, not an opaque cloud, no hard rectangular borders or background. This layer will be placed between the distant landscape and bridge and intensity adjusted.",
+    "volcanoland": "Produce a complete standalone terrain layer of the attached Caldera Rim painting. Keep the exact original camera and position/size of the central erupting volcano, rim below the peak, jagged side hills and basal lava channels. Restore all mountainsides previously hidden behind the long masonry viaduct on the right, removing absolutely every bridge arch/column and all buildings. Paint the entire continuous craggy mountainside down to the bottom edge as if the near fighting floor were absent, with basalt shelves and cooling lava gullies, so this element reads as a full geological landform in isolation. Replace the sky above the natural peak/ridgeline with real transparency. Keep the fine natural rock silhouette; omit the smoke column above it (smoke is separate). Match the palette, distance, sidelight and original skyline positions. No foreground flat platform, buildings, floor, clouds, painted sky, architectural pixels, text, or artificial rectangle. Full 16:9 original canvas with alpha; mountain terrain goes all the way to both sides and the full bottom of canvas. Crucial: the summit must still be centered and visible, full landscape is not an icon.",
+    "volcanobridge": "Isolate ONLY the long distant ruined double-level basalt viaduct visible at right of the reference volcano. Render it as a complete small standalone game scenery component on genuine transparent background, with its arcades extending left into the distance and the near pier on right. Keep it a weathered medieval aqueduct WALL with multiple open arches and complete feet. Match the exact perspective and amber evening light of the original. Important: no landscape, no mountain, sky, lava or ground swatch inside or between the arches. The object should be contiguous, all supports complete, clean transparent padding on all four sides of the visible bridge. Orient long horizontal, near end right; point of view from the caldera floor. No text or glow. Asset will be reduced to just over a quarter of scene width at the original location.",
+    "volcanoSmoke": "Standalone complete smoke element for the AshenSpire volcano in the attached frame. Generate a single wide-bending plume of dark charcoal volcanic ash rising from a small point at its lower left, billowing vertically and drifting to upper right, soft translucent outer volume, faint warm ember light at the base and cold mauve smoke higher up. In the painting the camera looks across a landscape. Only smoke and wisps on genuine transparent alpha, no rock, cone, sky, ground, fireball or background. Preserve generous transparent padding on all sides so cloud never cuts off. Smoky distant brushwork, believable restrained disturbance, no isolated speckles outside the plume. Intended as a movable atmospheric layer aligned to a volcano summit, not as a tile.",
+    "wealdTerrain": "Registered complete middle-distance woodland component for the supplied Lanternwood Crossing. Preserve this original winding weald valley at x50% and deep-green, ochre-green oil-painted palette, faint golden light from left. Take away the close left/right monumental arching oaks, little footbridge and lanterns, and remove near gravel fighting ground; reveal the intact cool woodland/tiny creek behind all those objects. Paint the unbroken forested streambanks and shaded, leafy ravine into the full lower part of the canvas as if there were no front road; no alternative road texture. Standalone genuine transparent PNG: cut out the open sky above the FAR woodland canopy and the little sky gaps between fine distant leaves. The far forest forms an uneven skyline roughly 15–23% of frame height with a low break down the middle. Retain foliage at original environment scale, taper the distant canopy; below that line a fully painted dense woodland valley extends all the way to bottom, including left and right. No buildings, bridge, lanterns, foreground heroic specimen trees, giant trunks, built objects, or travel gear. Keep original framing, 16:9 continuous scene, no text.",
+    "wealdBridge": "Render one complete freestanding little curved medieval wooden footbridge exactly like the bridge over the creek at the middle of the supplied Lanternwood Crossing painting. Face the small span from the SIDE at player height, with two rustic timber guardrails and two small warm enclosed lanterns fixed to its end posts. Dark, aged, rain-marked oak and some moss on the stone footings. It must be a bridge people could walk across, with planks, four feet and an open gap for creek below it, seen from the bank, not a long perspective tunnel. No water, creek, trees, grass, terrain, rocks other than connected masonry footings, floating glow or cast ground shadow. True alpha between railings and below the gently arched deck. All four sides completely visible with generous transparent padding around assembled bridge. Exact AshenSpire background rendering style, light coming from upper left. A single standalone alpha PNG for later placement at a distance in original composition.",
+    "wealdSky": "Paint a complete quiet morning sky behind this Hollow Weald forest. A diffuse, pale honey sun breaking through thin grey-green cloud to the upper left, soft warm-grey slow-moving stratified clouds and pale silver atmosphere elsewhere. Slight umber-gold cast in low sky appropriate to shaded lanternwood. This is a full 16:9 skyscape at player height, filling the entire image edge to edge; only painted atmosphere everywhere, including every portion behind the former oaks and road. No silhouettes, forest, vegetation, hillside, lamps, ground, terrain or horizon seam. No thick cream color bands. Restrained, detailed original AshenSpire matte-painting technique. This full thumbnail must already look beautiful isolated.",
+    "lakeSky": "Reconstruct the full SKY ONLY of the supplied Glass Lake painting. Retain the source's quiet, delicate green aurora reflected on its blue ice: one long low ribbon of muted jade over the center/right and a thinner second ribbon to the far left, gleaming weakly through arctic blue and smoke-grey cloud. Soft pearlescent opening in the upper-left sky. The entire 16:9 image is a natural, complete atmospheric painting with broad open quiet regions and layers of cloud low and high. Continue this winter sky into all regions formerly concealed by mountains and the lake, all the way to the bottom. Register the auroral hue and light to the original painting. No land, mountain, castle, structure, ice, water, horizon line or ground. No stretched bands, vertical cloning or hard edges. Standalone whole-sky component for a winter landscape, fine dark-fantasy environmental matte painting.",
+    "snowSky": "Reconstruct a full northern Pale Marches skybox from the attached snow pass background. Paint an entire wide 16:9 canvas of sky alone: large cold pearl light breaking from upper left behind slate blue layered cloud, restrained streaks of winter stratus further down and a wash of pale silver-blue at very low altitude. Keep the original winter color, cloud brushwork and light direction. Continue it naturally behind former mountain silhouettes and all the way to the bottom of the canvas. No land, trees, building, snow ground, water, mountain silhouette or horizon line. A complete textured continuous game sky painting where every pixel represents sky. Avoid blank strips, bands, repeated rows, smeared texture and dramatic saturated blue. This is a reusable full sky behind the Frostgate gate and other Pale Marches structures.",
+    "islandClean": "Clean background restoration for this AshenSpire island painting. Keep the full 16:9 canvas, exact cool night palette, distant sea horizon at precisely 21.4% from the top, bright left moon behind thin clouds, dark lightly stippled night sky. Remove ALL islands, tower, grassy ground, rocks, boats, land and structures, revealing the continuous open ocean that was behind them. Full frame must now consist ONLY of empty sky above this high horizon and a continuous blue water surface beneath with subtle fine shifting white wavelets in correct perspective. Large plain open sea with no islands whatsoever; match existing scene's color/lighting. No ground or props or words. This is a registered clean plate for modular sky and water extraction.",
+    "skyFix": "AshenSpire / Drowned Coast / Starwatch. Paint ONE production-grade oversize nocturnal skybox master. It is the SKY ONLY, viewed from ground in the northern hemisphere over an unseen dark ocean, a complete panoramic matte painting of the night atmosphere filling the ENTIRE 16:9 rectangle from top to bottom. No ground, no sea, no land silhouettes, absolutely no horizontal dividing line. Use the attached game art ONLY for moonlit palette and cloud paint. Create a spacious vast sky gradating from deep ink indigo at zenith into smoky silver-blue low sky, with sparse muted stars, a small pearly moon offset to the left (around x=30%, y=20%), layered broken moonlit clouds with painterly feathered edges and real variations in altitude and scale, broad areas of quiet negative space. Clouds drift at differing heights across full canvas down to the bottom corners, low stratus dissolves into clean atmospheric color. High detail but restrained salt-air atmosphere, soft slate-blue peripheral cloud volumes; no lens flare, no cosmic nebula, no horizon, no hard bands, no striped/stretched texture, no mirror patterns, no transparency checkerboard, no text or UI. Do not imitate the framing of the attached environment; make a full sky painting, seamless uninterrupted color and brushwork across the whole height.",
+    "saltClean": "Restore the open sky and water BEHIND the Salt Causeway. EXACT original registration, same 16:9 game painting and heavy charcoal storm sky with one patch of cool light high on left. Replace ALL bridge, stone paving, towers, boats, rocks, surf crags and distant city architecture with an EMPTY uninterrupted expanse of cold steel-blue open sea. A perfectly straight distant sea horizon at y=27% from top. Only ocean from horizon to bottom; horizon dark but legible, small silver-capped wavelets, middle-distance texture subtle, no big breakers. This will be used as TWO independent elements so sky above horizon must contain no land or built objects; sea below horizon must contain no ship silhouettes. Exact AshenSpire color and rendering style, same camera angle and lighting.",
+    "coastSky": "Restore a complete wide Drowned Coast sky painting, using the attached storm causeway for its exact painted sky hue, brush texture, light direction. Fill the entire landscape 16:9 canvas with cold blue-grey rolling stratocumulus and a single break of silver daylight to upper left; cloud illumination subtly warmer near the break, charcoal cloud bases elsewhere. Bottom of panorama is a softer, brighter lower atmosphere with distant cloud banks that dissolve naturally into haze, with fully painted cloud detail and clean atmospheric gradients even in places formerly behind buildings and ocean. Zero land, sea, boat, water, horizon line, sunbeams, gate, stone or objects. Entire canvas is atmosphere. Preserve original tones and feel, no streaking or cloned or stretched pixels. A full sky master to place independently behind separately rendered sea and architecture."
+  },
+  "sourceRepository": "cehinds/AI-Art, branch ashenspire",
+  "foregroundProps": [
+    {
+      "scene": "caldera-rim",
+      "file": "prop-basalt-spires.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/cinder-reach/prop-basalt-spires.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "caldera-rim",
+      "file": "prop-cold-assay-forge.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/cinder-reach/prop-broken-forge.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "ember-mine",
+      "file": "prop-ore-screen.png",
+      "origin": "new ImageGen prop",
+      "generationFile": "exec-81cef78d-43a0-43e3-aaa5-30384fb0cdc5.png",
+      "edits": "Sizing, grading, contact shadows and anchor placement."
+    },
+    {
+      "scene": "ember-mine",
+      "file": "prop-loaded-cart.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/interiors/prop-mine-cart.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "frostgate-pass",
+      "file": "prop-rimed-wall.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/pale-marches/prop-frozen-wall.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "frostgate-pass",
+      "file": "prop-watchtower.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-06-settlements/pale-marches/prop-snow-watchtower.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "glass-lake",
+      "file": "prop-cargo-sledge.png",
+      "origin": "new ImageGen prop",
+      "generationFile": "exec-a0268c30-4fd2-4bee-8c20-a74414ce97bc.png",
+      "edits": "Sizing, grading, contact shadows and anchor placement."
+    },
+    {
+      "scene": "glass-lake",
+      "file": "prop-ferry-waystone.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/pale-marches/prop-snowy-waystone.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "grave-of-ships",
+      "file": "prop-stranded-ribs.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/drowned-coast/prop-shipwreck-ribs.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "grave-of-ships",
+      "file": "prop-beached-skiff.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-07-map-icons/map-boat.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "kings-causeway",
+      "file": "prop-toll-brazier.png",
+      "origin": "new ImageGen prop",
+      "generationFile": "exec-5b90b28f-3eed-4726-9650-54db31a59eb6.png",
+      "edits": "Sizing, grading, contact shadows and anchor placement."
+    },
+    {
+      "scene": "kings-causeway",
+      "file": "prop-broken-column.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/ashen-crown/prop-broken-column.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "lanternwood-road",
+      "file": "prop-woodland-shrine.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/hollow-weald/prop-woodland-shrine.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "lanternwood-road",
+      "file": "prop-exposed-root.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/hollow-weald/prop-gnarled-root.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "salt-causeway",
+      "file": "prop-mooring-bitt.png",
+      "origin": "new ImageGen prop",
+      "generationFile": "exec-4aa7fd06-41f8-4cea-a6a3-da89d6accd44.png",
+      "edits": "Sizing, grading, contact shadows and anchor placement."
+    },
+    {
+      "scene": "salt-causeway",
+      "file": "prop-jetty-landing.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-05-regions/drowned-coast/prop-broken-jetty.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "starwatch-islet",
+      "file": "prop-survey-sphere.png",
+      "origin": "new ImageGen prop",
+      "generationFile": "exec-1abb30d0-a1ac-49fd-8e55-f18c77720c8e.png",
+      "edits": "Sizing, grading, contact shadows and anchor placement."
+    },
+    {
+      "scene": "starwatch-islet",
+      "file": "prop-survey-tent.png",
+      "origin": "adapted existing editable AshenSpire art source",
+      "source": "art/map-battlefield-drafts/batch-03/scene-prop-tent-misty.png",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire",
+      "edits": "Alpha cleanup, sizing, grading, contact shadows and anchor placement.",
+      "originalSourceStyleReview": "approved"
+    },
+    {
+      "scene": "lanternwood-road",
+      "file": "prop-old-bough.png",
+      "origin": "adapted existing AshenSpire forest-path prop",
+      "source": "art/map-battlefield-drafts/batch-10-location-streets/forest-path/prop-left.png",
+      "edits": "Reused game rendering, adjusted scale and local light, added registered contact shadow."
+    },
+    {
+      "scene": "lanternwood-road",
+      "file": "prop-moss-oak.png",
+      "origin": "adapted existing AshenSpire forest-path prop",
+      "source": "art/map-battlefield-drafts/batch-10-location-streets/forest-path/prop-right.png",
+      "edits": "Reused game rendering, adjusted scale and local light, added registered contact shadow."
+    },
+    {
+      "scene": "starwatch-islet",
+      "file": "prop-keepers-gable.png",
+      "source": "exec-1d3c485c-9875-4af4-8eea-a2796038f87c.png",
+      "prompt": "Paint ONE complete isolated editable architectural set piece for the attached moonlit Starwatch field. A derelict coastal keeper's cottage with roofless western gable, one pointed doorway, ragged remnant of slate roofing, low attached return wall stepping down at the right. A single handsome detailed storybook-realistic ruined building. From player eye height: façade in 3/4, façade facing roughly camera and slightly right, see right wall recede toward the right. Tall broad gable on LEFT, lower wall reaching toward the right center of field. Interior visible through door, open window and missing roof must reveal real transparent air. Real scale hand-laid squared rough local grey stone blocks, lime pointing, worn stone threshold, silver cold moonlight from high left outlining coping, wall faces dark midnight grey with readable stone and a few tawny maritime grasses round the footing. Light and material roughness match the attached approved environment. It will stand in the left middle distance at the player's level, on the grass. Full proportionate building silhouette with breathing room all around in transparent canvas, complete footing with a little crumbled stone. Generous semi-transparent cast and contact shadow falling softly right on level earth IN THE SAME ASSET. No rendered ground rectangle, backdrop, sky, ocean, scenery, vignette, presentation board, painted checker, miniature/isometric or floating house. Suit the source's natural painterly rendering of weathered materials; no outlined game icon. Wide 3:2 PNG.",
+      "origin": "Generated for the registered environment from its assembled painting",
+      "edits": "Graded, scaled, anchored, checked alone and in the assembled combat field."
+    },
+    {
+      "scene": "caldera-rim",
+      "file": "prop-aqueduct-return.png",
+      "source": "exec-b287cc3c-8931-4e51-9ba2-d8d2c4cdbaaf.png",
+      "prompt": "Render ONE full architectural component for the attached AshenSpire Caldera Rim combat field: a long, ruined basalt aqueduct buttress WALL with two bays, full silhouette, as seen walking beside it. The near right end is a broad fractured vertical pier, wall recedes away to LEFT. Two low blind arches, patchwork voussoirs, uneven volcanic ash on the coping, one open collapsed arch at the far end giving a slice of real transparent air. There is no roof. Weighty hand-cut historic masonry, hard chunks, soot in the joints, upper west faces catch grazing amber SUNSET FROM LEFT, right faces fall into rich brown shade. Hold onto the attached landscape's naturalistic dark painted material and light; this wall is the real-size foreground ruin of the viaduct painted at RIGHT on the reference horizon, beside the combat field. Camera at human height roughly facing the side of the wall. Strong oblique perspective with foot and crest converging toward the far LEFT. It should frame the battlefield, slightly right of screen, tall near-right pier tapering low to far left. Wide roughly 2:1 object, low close contact shadow, leave breathing room around ENTIRE masonry outline, all toes and foundation details. On totally transparent RGBA, ground plane invisible; cast shadow neutral translucent with a soft falloff right attached to the masonry. No orange magical glow, lava, landscape, sky, rectangle, display lettering, floor tile or diorama. Avoid thumbnail icon proportions, busy scatter, isolated rock piles. One distinct open silhouette.",
+      "origin": "Generated for the registered environment from its assembled painting",
+      "edits": "Graded, scaled, anchored, checked alone and in the assembled combat field."
+    },
+    {
+      "scene": "lanternwood-road",
+      "file": "prop-haulers-stone-path.png",
+      "source": "exec-30574286-d596-4085-af90-95d2b80bc672.png",
+      "prompt": "Paint ONE transparent PNG scenery overlay that turns a forest clearing into a medieval packhorse road for the attached scene. The object is a complete stretch of OLD WORN FLAGGED PATH lying flat upon existing earth, drawn in the SAME PLAYER-HEIGHT vanishing perspective as this reference. Wide horizontal image, the far end at top center is extremely narrow and recedes into distance, midsection gently sweeps left, near end is much wider at the bottom left and center. Toward the viewer the stones appear larger, almost filling the lower half from the left edge toward the center. Old grey-brown weathered flags laid flush with soil. Four irregular staggered rows, filled joints, thin patches of brown worn track, subtle washed-out moss, a few roots curling between stones and dusty leaf litter. Mostly flat neutral soft ochre top light, no dark extruded sides. Understated naturalistic painterly woodland ground material so that one's eye follows it through the trees without costuming the field as a decorative plaza. Actual alpha all around the path, with broken tapering edges and soft patchy threshold where the surface blends into existing terrain at BOTH ends. No ground patch, no painted backdrop, no trees, no horizon line, no floor model. Shape read from a person standing on the field, NOT an isometric game tile. No illustration of a map, pen outlines or stepped floating staircase. Preserve fully visible feet of stone within file. The path surface is the entire subject.",
+      "origin": "Generated for the registered environment from its assembled painting",
+      "edits": "Graded, scaled, anchored, checked alone and in the assembled combat field."
+    },
+    {
+      "scene": "glass-lake",
+      "file": "prop-ice-landing.png",
+      "origin": "new ImageGen prop",
+      "edits": "Full silhouette isolated with transparent padding, sized and color-graded to the scene, placed by ground contact and exported with its own soft shadow.",
+      "generationFile": "exec-a20c55db-e71b-4757-8c23-2b103663fc2b.png",
+      "reference": "Glass Lake original environment composition",
+      "subject": "An independent icebound stone wharf with exposed ashlar, snow at its rim and descending end stairs."
+    },
+    {
+      "scene": "glass-lake",
+      "file": "prop-ferry-lodge.png",
+      "origin": "adapted AshenSpire shipped component",
+      "edits": "Full silhouette isolated with transparent padding, sized and color-graded to the scene, placed by ground contact and exported with its own soft shadow.",
+      "runtimeSource": "assets-display/layered/batch-10-location-streets--snowy-street--prop-right.webp",
+      "runtimeRelease": "ashenspire-hd-assets-v30",
+      "source": "art/map-battlefield-drafts/batch-10-location-streets/snowy-street/prop-right.png",
+      "originalSourceStyleReview": "approved",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire"
+    },
+    {
+      "scene": "glass-lake",
+      "file": "prop-east-ferry-pier.png",
+      "origin": "adapted AshenSpire authoring source",
+      "edits": "Full silhouette isolated with transparent padding, sized and color-graded to the scene, placed by ground contact and exported with its own soft shadow.",
+      "source": "art/map-battlefield-drafts/batch-05-regions/drowned-coast/prop-broken-jetty.png",
+      "originalSourceStyleReview": "approved",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire"
+    },
+    {
+      "scene": "frostgate-pass",
+      "file": "prop-west-watch-bastion.png",
+      "origin": "adapted AshenSpire authoring source",
+      "edits": "Full silhouette isolated with transparent padding, sized and color-graded to the scene, placed by ground contact and exported with its own soft shadow.",
+      "source": "art/map-battlefield-drafts/batch-06-settlements/pale-marches/prop-snow-watchtower.png",
+      "originalSourceStyleReview": "approved",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire"
+    },
+    {
+      "scene": "frostgate-pass",
+      "file": "prop-pass-curtain-wall.png",
+      "origin": "adapted AshenSpire authoring source",
+      "edits": "Full silhouette isolated with transparent padding, sized and color-graded to the scene, placed by ground contact and exported with its own soft shadow.",
+      "source": "art/map-battlefield-drafts/batch-05-regions/pale-marches/prop-frozen-wall.png",
+      "originalSourceStyleReview": "approved",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire"
+    },
+    {
+      "scene": "ember-mine",
+      "file": "prop-ore-foundry.png",
+      "origin": "adapted AshenSpire authoring source",
+      "edits": "Full silhouette isolated with transparent padding, sized and color-graded to the scene, placed by ground contact and exported with its own soft shadow.",
+      "source": "art/map-battlefield-drafts/batch-06-settlements/cinder-reach/prop-foundry-hall.png",
+      "originalSourceStyleReview": "approved",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire"
+    },
+    {
+      "scene": "ember-mine",
+      "file": "prop-quarry-blast-wall.png",
+      "origin": "adapted AshenSpire shipped component",
+      "edits": "Full silhouette isolated with transparent padding, sized and color-graded to the scene, placed by ground contact and exported with its own soft shadow.",
+      "runtimeSource": "assets-display/layered/batch-10-location-streets--volcanic-castle-exterior--prop-right.webp",
+      "runtimeRelease": "ashenspire-hd-assets-v30",
+      "source": "art/map-battlefield-drafts/batch-10-location-streets/volcanic-castle-exterior/prop-right.png",
+      "originalSourceStyleReview": "approved",
+      "styleFamily": "ashen-spire-painted-v1",
+      "provenance": "cehinds/AI-Art@ashenspire"
+    },
+    {
+      "scene": "salt-causeway",
+      "file": "prop-beacon-gatehouse.png",
+      "method": "ImageGen",
+      "generation": "exec-008c9ebb-fec6-4d8c-a426-bd37a874bdea.png",
+      "reference": "exec-4fd7c8f3-7c87-455c-9180-af7b6c71cd24.png",
+      "brief": "Freestanding ruined causeway beacon gatehouse, thick salt-stained piers and open Gothic arch, lookout aperture, oak brace, iron mooring rings, cold overcast from upper left. Complete transparent silhouette."
+    },
+    {
+      "scene": "grave-of-ships",
+      "file": "prop-salvage-gantry.png",
+      "method": "ImageGen",
+      "generation": "exec-68568fbb-5280-4787-a20d-a2041fc82a6f.png",
+      "reference": "exec-1f1fa4ad-a87b-40d6-bf19-234bf1b745ef.png",
+      "brief": "Abandoned medieval tidal shipbreaker hoist, weathered oak tripod, braced cantilever boom, iron pulley and chain, winding wheel, warm raking light from upper left. All holes and separate feet transparent."
+    },
+    {
+      "scene": "kings-causeway",
+      "file": "prop-processional-arch.png",
+      "method": "Reused AshenSpire source art with localized grade and attached ground shadow",
+      "repository": "https://github.com/cehinds/AI-Art",
+      "ref": "f6371bed096df54877479837009a0c243bb443ad",
+      "path": "art/map-battlefield-drafts/batch-03/scene-prop-ruined-arch-misty.png"
+    }
+  ]
+}

@@ -1,0 +1,571 @@
+{
+  "id": "kings-causeway",
+  "title": "King’s Causeway · The Gothic Span",
+  "region": "ashen-crown",
+  "setting": "bridge",
+  "tags": {
+    "regionId": "ashen-crown",
+    "settingId": "bridge",
+    "profileId": "ashen-crown/bridge",
+    "atlasSceneId": "ashen-crown-1",
+    "camera": [
+      "player-height",
+      "close-location"
+    ]
+  },
+  "canvas": [
+    2184,
+    1699
+  ],
+  "field": {
+    "x": 256,
+    "y": 523,
+    "width": 1672,
+    "height": 941
+  },
+  "cameraPresets": [
+    {
+      "id": "reference",
+      "label": "Original composition",
+      "x": 0,
+      "y": 0,
+      "width": 2184,
+      "height": 1229,
+      "preview": "preview.png",
+      "output": [
+        1672,
+        941
+      ]
+    },
+    {
+      "id": "combat",
+      "label": "Combat floor",
+      "x": 256,
+      "y": 523,
+      "width": 1672,
+      "height": 941,
+      "preview": "combat-preview.png",
+      "output": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "defaultCameraPreset": "reference",
+  "cameraOffsetRangePx": {
+    "x": [
+      -256,
+      256
+    ],
+    "y": [
+      -523,
+      235
+    ]
+  },
+  "testedGroundOffsetAtDefaultFieldPx": {
+    "x": [
+      -16,
+      16
+    ],
+    "y": [
+      -18,
+      18
+    ]
+  },
+  "groundBoundary": [
+    [
+      0,
+      730
+    ],
+    [
+      64,
+      727
+    ],
+    [
+      128,
+      725
+    ],
+    [
+      192,
+      723
+    ],
+    [
+      256,
+      721
+    ],
+    [
+      320,
+      719
+    ],
+    [
+      384,
+      717
+    ],
+    [
+      448,
+      715
+    ],
+    [
+      512,
+      713
+    ],
+    [
+      576,
+      712
+    ],
+    [
+      640,
+      710
+    ],
+    [
+      704,
+      709
+    ],
+    [
+      768,
+      709
+    ],
+    [
+      832,
+      708
+    ],
+    [
+      896,
+      708
+    ],
+    [
+      960,
+      709
+    ],
+    [
+      1024,
+      709
+    ],
+    [
+      1088,
+      710
+    ],
+    [
+      1092,
+      710
+    ],
+    [
+      1152,
+      711
+    ],
+    [
+      1216,
+      711
+    ],
+    [
+      1280,
+      712
+    ],
+    [
+      1344,
+      712
+    ],
+    [
+      1408,
+      712
+    ],
+    [
+      1472,
+      713
+    ],
+    [
+      1536,
+      713
+    ],
+    [
+      1600,
+      714
+    ],
+    [
+      1664,
+      715
+    ],
+    [
+      1728,
+      716
+    ],
+    [
+      1792,
+      717
+    ],
+    [
+      1856,
+      719
+    ],
+    [
+      1920,
+      720
+    ],
+    [
+      1984,
+      721
+    ],
+    [
+      2048,
+      723
+    ],
+    [
+      2112,
+      725
+    ],
+    [
+      2176,
+      728
+    ],
+    [
+      2183,
+      728
+    ]
+  ],
+  "backdropGroundOverlapPx": 469,
+  "lightDirection": "Low golden sun from upper left",
+  "preview": "preview.png",
+  "combatPreview": "combat-preview.png",
+  "reference": {
+    "file": "original-reference.png",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "comparison": "reference-comparison.png",
+    "composition": "Full original plate including the vaults, summit citadel and native vanishing point."
+  },
+  "inspection": "component-sheet.png",
+  "coordinateSystem": "Master pixels from the upper left. Positive x points right and positive y points down.",
+  "blend": "normal / Porter-Duff source-over",
+  "caption": "A vaulted processional bridge overlooks the distant citadel. The broad deck extends into an uninterrupted combat floor.",
+  "comboGroup": "original-causeway",
+  "layers": [
+    {
+      "id": "sunset-sky",
+      "name": "Sunset cloud sky",
+      "role": "skybox",
+      "file": "layer-sunset-sky.png",
+      "dimensions": [
+        2184,
+        1699
+      ],
+      "topLeft": [
+        0,
+        0
+      ],
+      "tiling": "none",
+      "visibleByDefault": true,
+      "alpha": "straight",
+      "alphaBoundsAt32": [
+        0,
+        0,
+        2184,
+        1228
+      ],
+      "standalone": {
+        "file": "standalone-sunset-sky.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "description": "Complete opaque source painting"
+      }
+    },
+    {
+      "id": "citadel-valley",
+      "name": "Citadel and mountain valley",
+      "role": "terrain",
+      "file": "layer-citadel-valley.png",
+      "dimensions": [
+        2184,
+        1699
+      ],
+      "topLeft": [
+        0,
+        0
+      ],
+      "tiling": "none",
+      "visibleByDefault": true,
+      "alpha": "straight",
+      "alphaBoundsAt32": [
+        0,
+        258,
+        2184,
+        1228
+      ],
+      "standalone": {
+        "file": "standalone-citadel-valley.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "description": "Complete native landscape with original proportions"
+      }
+    },
+    {
+      "id": "valley-mist",
+      "name": "Valley mist",
+      "role": "atmosphere",
+      "file": "layer-valley-mist.png",
+      "dimensions": [
+        2184,
+        1699
+      ],
+      "topLeft": [
+        0,
+        0
+      ],
+      "tiling": "none",
+      "visibleByDefault": true,
+      "alpha": "straight",
+      "alphaBoundsAt32": [
+        58,
+        535,
+        2132,
+        797
+      ],
+      "opacity": 0.56
+    },
+    {
+      "id": "causeway-deck",
+      "name": "Continuous flagstone deck",
+      "role": "ground",
+      "file": "ground.png",
+      "dimensions": [
+        2184,
+        1699
+      ],
+      "topLeft": [
+        0,
+        0
+      ],
+      "tiling": "none",
+      "visibleByDefault": true,
+      "alpha": "straight",
+      "alphaBoundsAt32": [
+        0,
+        707,
+        2184,
+        1699
+      ]
+    },
+    {
+      "id": "gothic-causeway",
+      "name": "Gothic causeway and aqueducts",
+      "role": "architecture",
+      "file": "layer-gothic-causeway.png",
+      "dimensions": [
+        2184,
+        1699
+      ],
+      "topLeft": [
+        0,
+        0
+      ],
+      "tiling": "none",
+      "visibleByDefault": true,
+      "alpha": "straight",
+      "alphaBoundsAt32": [
+        0,
+        0,
+        2184,
+        845
+      ]
+    },
+    {
+      "id": "processional-arch",
+      "name": "Weathered processional arch",
+      "role": "prop",
+      "landmarkType": "architecture",
+      "file": "prop-processional-arch.png",
+      "dimensions": [
+        411,
+        450
+      ],
+      "topLeft": [
+        1424,
+        514
+      ],
+      "localAnchor": [
+        208,
+        392
+      ],
+      "sceneAnchor": [
+        1632,
+        906
+      ],
+      "tiling": "none",
+      "visibleByDefault": false,
+      "shadow": "Per-foot contact shade and soft cast shadow are attached to this PNG.",
+      "standalone": {
+        "file": "standalone-processional-arch.png",
+        "dimensions": [
+          1102,
+          1208
+        ],
+        "localAnchor": [
+          559,
+          1071
+        ]
+      },
+      "sourceAsset": "ruined-arch-misty.png",
+      "provenance": {
+        "method": "Reused AshenSpire source art with localized grade and attached ground shadow",
+        "repository": "https://github.com/cehinds/AI-Art",
+        "ref": "f6371bed096df54877479837009a0c243bb443ad",
+        "path": "art/map-battlefield-drafts/batch-03/scene-prop-ruined-arch-misty.png"
+      }
+    },
+    {
+      "file": "prop-toll-brazier.png",
+      "role": "prop",
+      "dimensions": [
+        289,
+        312
+      ],
+      "topLeft": [
+        391,
+        648
+      ],
+      "tiling": "none",
+      "localAnchor": [
+        144,
+        267
+      ],
+      "sceneAnchor": [
+        535,
+        915
+      ],
+      "id": "toll-brazier",
+      "name": "Toll brazier",
+      "visibleByDefault": false,
+      "shadow": "Baked into the individual prop PNG"
+    },
+    {
+      "file": "prop-broken-column.png",
+      "role": "prop",
+      "dimensions": [
+        191,
+        202
+      ],
+      "topLeft": [
+        1760,
+        692
+      ],
+      "tiling": "none",
+      "localAnchor": [
+        94,
+        167
+      ],
+      "sceneAnchor": [
+        1854,
+        859
+      ],
+      "id": "broken-column",
+      "name": "Fallen column",
+      "visibleByDefault": false,
+      "shadow": "Baked into the individual prop PNG"
+    },
+    {
+      "file": "../shared/ash.png",
+      "role": "particles",
+      "dimensions": [
+        512,
+        512
+      ],
+      "topLeft": [
+        0,
+        0
+      ],
+      "tiling": "repeat-xy",
+      "opacity": 0.25,
+      "id": "windblown-ash",
+      "name": "Windblown ash",
+      "visibleByDefault": false
+    },
+    {
+      "id": "warm-light",
+      "name": "Warm light wash",
+      "role": "lighting",
+      "file": "layer-warm-light.png",
+      "dimensions": [
+        2184,
+        1699
+      ],
+      "topLeft": [
+        0,
+        0
+      ],
+      "tiling": "none",
+      "visibleByDefault": false,
+      "alpha": "straight",
+      "alphaBoundsAt32": [
+        0,
+        0,
+        2184,
+        1138
+      ],
+      "opacity": 0.22,
+      "purpose": "time-of-day"
+    }
+  ],
+  "layout": {
+    "nativeCanvas": [
+      1672,
+      1301
+    ],
+    "nativeReference": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "renderOutput": [
+      1672,
+      941
+    ],
+    "centralGroundStartInCombatPx": 187,
+    "combatGroundFractionCenter": 0.8013
+  },
+  "layerOrder": [
+    "sunset-sky",
+    "citadel-valley",
+    "valley-mist",
+    "causeway-deck",
+    "gothic-causeway",
+    "processional-arch",
+    "toll-brazier",
+    "broken-column",
+    "windblown-ash",
+    "warm-light"
+  ],
+  "production": {
+    "sourcePainting": "exec-3be91df3-5145-4aa0-b367-4f61b5aadaa6.png",
+    "nativeFloorExtensionStart": 941,
+    "coordinateAlignment": "Subpixel registered in native image space before a common proportional master upscale",
+    "floorExtension": "exec-4c2ebfea-88cd-4451-88ee-1021488791f4.png",
+    "sky": "exec-d4ed57fd-48d2-4738-b3de-3f02dfd08b91.png",
+    "cleanLandscape": "exec-468a8e4c-3528-420a-aaf0-833afb2cb94d.png",
+    "restoredTerrain": "exec-3fb0605e-7c35-4658-b63c-17467652ac96.png",
+    "deck": "exec-46feab15-ede0-465c-9efc-59543e5242ef.png",
+    "bridgeRestoration": "exec-7043ccb7-6860-4ec6-a7c4-6d96039d1f47.png",
+    "fog": "exec-097ec2bf-26d2-4ddb-9e41-16da67004111.png"
+  },
+  "depthQa": {
+    "file": "component-sheet.png",
+    "roleOrder": [
+      "skybox",
+      "terrain",
+      "atmosphere",
+      "ground",
+      "architecture",
+      "prop",
+      "prop",
+      "particles",
+      "lighting"
+    ],
+    "skyGroundOverlapPx": 469,
+    "checked": "Assembled master and both presets are opaque. Combat remains opaque at every camera extreme, and with the ground shifted ±16 px horizontally and ±18 px vertically. Full native sky, valley, fog, bridge, deck, optional props, and centered 390 × 844 crops were inspected."
+  }
+}
