@@ -454,3 +454,7 @@ and debuffs. The [skill selection](provenance/AshenSpire/skill-card-object.json)
 their hashes. The earlier gold pouch and its [source record](provenance/AshenSpire/stat.gold.pouch.json)
 are retained as provenance. These are original project assets with no
 third-party licence claimed.
+
+## Hero animation frames (2026-12-13)
+
+Reaver, Rogue and Starseer (`common/assets-display/heroes/`) are original Blender renders made under Constantine Hinds' direction from the project's character rigs (staged from `cehinds/AshenSpire#3546`). Each of the five outfits includes 276 action frames, 72 stance idle frames and 84 reduced-flash alternatives (2,160 transparent WebP frames total). The renders contain no third-party game assets. No third-party license is claimed.

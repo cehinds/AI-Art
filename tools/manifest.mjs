@@ -56,7 +56,7 @@ export const LIGHT_PREFIX = MOBILE_ASSET_DIR;
 export const COMMON_ASSET_PREFIX = 'fonts/';
 export const LICENSE_ID = 'licenses/OFL.txt';
 /** Display IDs retain the game's existing namespace in the common pack. */
-export const isDisplayArtId = (id) => /^assets-display\/(?:(?:alternative|shared)\/(?:stances\/[a-z]+\/)?[A-Za-z0-9-]+\.webp|layered\/[A-Za-z0-9-]+\.webp|card-cutouts\/[A-Za-z0-9.]+\.png)$/.test(id);
+export const isDisplayArtId = (id) => /^assets-display\/(?:(?:alternative|shared)\/(?:stances\/[a-z]+\/)?[A-Za-z0-9-]+\.webp|layered\/[A-Za-z0-9-]+\.webp|heroes\/(?:reaver|rogue|starseer)\/[A-Za-z0-9-]+\.webp|card-cutouts\/[A-Za-z0-9.]+\.png)$/.test(id);
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const posix = (p) => p.split(/[\\/]/g).join('/');

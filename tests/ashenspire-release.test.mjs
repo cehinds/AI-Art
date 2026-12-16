@@ -107,6 +107,26 @@ test('reviewed additions preserve the complete frozen baseline and reject unexpe
     assert.throws(()=>verifyMigrationSnapshot(dir),/Existing high records/);
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
+test('reviewed hero display additions preserve the frozen baseline and reject tampered catalogs or records',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'release-hero-additions-'));
+  try{
+    const {manifest}=frozenFixture(dir);
+    const asset={path:'assets-display/heroes/reaver/heavy-attack-01.webp',bytes:24,sha256:'b'.repeat(64)};
+    mkdirSync(join(dir,'provenance/AshenSpire'),{recursive:true});
+    const catalogText=JSON.stringify({schema:1,assets:{[asset.path]:asset}},null,2)+'\n';
+    writeFileSync(join(dir,'provenance/AshenSpire/reviewed-hero-display-art.json'),catalogText);
+    const catalogSha256=hash(catalogText);
+    writeFileSync(join(dir,'release.json'),JSON.stringify({version:25,preserveMigratedAssetBytes:true,reviewedHeroDisplayArt:{catalogSha256}}));
+    manifest.assets[asset.path]={common:{...asset}};manifest.count++;
+    const save=()=>writeFileSync(join(dir,'art-manifest.json'),JSON.stringify(manifest));save();
+    assert.equal(verifyMigrationSnapshot(dir),true);
+    manifest.assets[asset.path].common.bytes++;save();
+    assert.throws(()=>verifyMigrationSnapshot(dir),/Reviewed hero display addition changed/);
+    manifest.assets[asset.path].common.bytes--;save();
+    writeFileSync(join(dir,'release.json'),JSON.stringify({version:25,preserveMigratedAssetBytes:true,reviewedHeroDisplayArt:{catalogSha256:'0'.repeat(64)}}));
+    assert.throws(()=>verifyMigrationSnapshot(dir),/Reviewed hero display catalog hash changed/);
+  }finally{rmSync(dir,{recursive:true,force:true});}
+});
 test('missing or mistyped migration policy fails closed; only an explicit false lifts the freeze',async()=>{
   const dir=mkdtempSync(join(tmpdir(),'release-invalid-policy-'));
   try{
