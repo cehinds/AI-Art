@@ -91,7 +91,8 @@ test('existing high/light/common rows, historical header and unexpected dimensio
 });
 test('display path grammar admits the source-backed images and refuses other games, traversal and metadata files', () => {
   for(const row of contract.images)assert.equal(isDisplayArtId(row.id),true,row.id);
-  for(const id of ['assets-display/../escape.webp','assets-display/layered/x.json','assets-display/ff2/x.webp','assets-display/card-cutouts/sub/x.png','assets-display/alternative/x.png'])assert.equal(isDisplayArtId(id),false,id);
+  for(const id of ['assets-display/heroes/reaver/heavy-attack-01.webp','assets-display/heroes/rogue/rogue-attack-01.webp','assets-display/heroes/starseer/starseer-sweep-30.webp'])assert.equal(isDisplayArtId(id),true,id);
+  for(const id of ['assets-display/../escape.webp','assets-display/layered/x.json','assets-display/ff2/x.webp','assets-display/card-cutouts/sub/x.png','assets-display/alternative/x.png','assets-display/heroes/other/x.webp','assets-display/heroes/reaver/x.png'])assert.equal(isDisplayArtId(id),false,id);
 });
 test('common records hash real payload bytes, validate PNG/WebP headers and keep dimensions out of schema2', () => {
   const dir=mkdtempSync(join(tmpdir(),'display-record-'));

@@ -186,6 +186,34 @@ export function verifyMigrationSnapshot(root = ROOT) {
       manifest.count--;
     }
   } else if (config.reviewedCardCutouts !== undefined) throw new Error('reviewedCardCutouts must be true when present');
+  if (config.reviewedHeroDisplayArt !== undefined) {
+    const policy = config.reviewedHeroDisplayArt;
+    if (!policy || typeof policy !== 'object' || Array.isArray(policy)
+        || Object.keys(policy).length !== 1 || !/^[0-9a-f]{64}$/.test(policy.catalogSha256 || '')) {
+      throw new Error('Invalid reviewed hero display policy');
+    }
+    const bytes = readFileSync(resolve(root, 'provenance/AshenSpire/reviewed-hero-display-art.json'));
+    if (createHash('sha256').update(bytes).digest('hex') !== policy.catalogSha256) {
+      throw new Error('Reviewed hero display catalog hash changed');
+    }
+    const additions = JSON.parse(bytes).assets;
+    if (!additions || typeof additions !== 'object' || Array.isArray(additions) || !Object.keys(additions).length) {
+      throw new Error('Invalid reviewed hero display catalog');
+    }
+    const seen = new Set();
+    for (const asset of Object.values(additions)) {
+      if (!/^assets-display\/heroes\/(?:reaver|rogue|starseer)\/[A-Za-z0-9-]+\.webp$/.test(asset.path) || seen.has(asset.path)) {
+        throw new Error('Invalid reviewed hero display addition');
+      }
+      seen.add(asset.path);
+      const expected = { common: { path: asset.path, bytes: asset.bytes, sha256: asset.sha256 } };
+      if (JSON.stringify(manifest.assets[asset.path]) !== JSON.stringify(expected)) {
+        throw new Error('Reviewed hero display addition changed: ' + asset.path);
+      }
+      delete manifest.assets[asset.path];
+      manifest.count--;
+    }
+  }
   for (const id of reviewedRuntimeAdditions(root, manifest)) {
     delete manifest.assets[id];
     manifest.count--;
